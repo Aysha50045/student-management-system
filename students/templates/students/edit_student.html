@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+
+<h1>Edit Student</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    Name:
+    <input type="text" name="name" value="{{ student.name }}">
+    <br><br>
+
+    Age:
+    <input type="number" name="age" value="{{ student.age }}">
+    <br><br>
+
+    Course:
+    <input type="text" name="course" value="{{ student.course }}">
+    <br><br>
+
+    Email:
+    <input type="email" name="email" value="{{ student.email }}">
+    <br><br>
+
+    <button type="submit">Update Student</button>
+
+</form>
+
+</body>
+</html>
